@@ -1,0 +1,12 @@
+local LootTable = require(game.ReplicatedStorage.Shared.Modules.LootTable)
+
+local drops = {
+    {Name = "Wooden Sword", Weight = 60},
+    {Name = "Iron Sword", Weight = 25},
+    {Name = "Golden Sword", Weight = 10},
+    {Name = "Dragon Blade", Weight = 5},
+}
+
+local reward = LootTable.Roll(drops)
+
+print("You received: " .. reward.Name)
