@@ -1,0 +1,39 @@
+--[[
+    LootTable.lua
+    Weighted loot generation system
+    Designed for Roblox MMORPG projects.
+]]
+
+local LootTable = {}
+
+local RandomGenerator = Random.new()
+
+function LootTable.Roll(items)
+    assert(type(items) == "table", "Items must be a table")
+
+    local totalWeight = 0
+
+    for _, item in ipairs(items) do
+        assert(type(item.Weight) == "number" and item.Weight > 0,
+            "Every item must have a positive Weight")
+
+        totalWeight += item.Weight
+    end
+
+    assert(totalWeight > 0, "Loot table cannot be empty")
+
+    local roll = RandomGenerator:NextNumber(0, totalWeight)
+    local currentWeight = 0
+
+    for _, item in ipairs(items) do
+        currentWeight += item.Weight
+
+        if roll <= currentWeight then
+            return item
+        end
+    end
+
+    return items[#items]
+end
+
+return LootTable
